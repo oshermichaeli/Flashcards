@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>עושים החייאה לסיכומים | יחידת למידה על כרטיסיות חזרה – בית הספר לאחים ולאחיות וולפסון</title>
+  <meta name="description" content="יחידת למידה של 10 דקות לסטודנטיות ולסטודנטים לסיעוד: איך הופכים סיכום ארוך לכרטיסיות חזרה שעובדות, ולמה זה משתלם.">
+  <meta name="keywords" content="כרטיסיות חזרה, תרגול שליפה, חזרה מרווחת, סיעוד, הסבת אקדמאים, וולפסון">
+  <meta name="author" content="כליל בן יהודה, אושר מיכאלי, אלינה חזנוב">
+  <meta name="theme-color" content="#233454">
+  <meta property="og:title" content="עושים החייאה לסיכומים">
+  <meta property="og:description" content="10 דקות שיהפכו סיכום ארוך לכרטיסיות חזרה שעובדות.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="lib/bootstrap/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="css/style.css?v=16">
+</head>
+<body>
+  <a class="skip-link" href="#main">דילוג לתוכן</a>
+
+  <!-- ================= HEADER: brand + learning stages ================= -->
+  <header class="site-header sticky-top">
+    <div class="container d-flex align-items-center gap-3 pt-2">
+      <a class="d-flex align-items-center gap-2 text-decoration-none flex-none" href="#top" aria-label="עושים החייאה לסיכומים: לראש הדף">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="15" height="11" rx="2"/><path d="M5 11h3l1.5-3 2 6 1.5-3H16"/><path d="M7 19h12a2 2 0 0 0 2-2V9"/></svg>
+        </span>
+        <span class="d-none d-sm-flex flex-column">
+          <span class="brand-title">עושים החייאה לסיכומים</span>
+          <span class="brand-sub">בית הספר לאחים ולאחיות וולפסון</span>
+        </span>
+      </a>
+      <nav class="stage-nav-wrap" aria-label="שלבי היחידה">
+        <ol class="stage-nav" id="stage-nav">
+          <li><a class="stage-link" href="#why" data-stage="why"><span class="dot">1</span>למה זה עובד</a></li>
+          <li><a class="stage-link" href="#principles" data-stage="principles"><span class="dot">2</span>3 עקרונות</a></li>
+          <li><a class="stage-link" href="#diagnosis" data-stage="diagnosis"><span class="dot">3</span>אבחון כרטיסיות</a></li>
+          <li><a class="stage-link" href="#demo" data-stage="demo"><span class="dot">4</span>מסיכום לכרטיסייה</a></li>
+          <li><a class="stage-link" href="#studio" data-stage="studio"><span class="dot">5</span>הסטודיו שלך</a></li>
+          <li><a class="stage-link" href="#quiz" data-stage="quiz"><span class="dot">6</span>בוחן קצר</a></li>
+        </ol>
+      </nav>
+    </div>
+    <div class="progress-track" role="progressbar" aria-label="התקדמות ביחידה" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-valuetext="0 מתוך 6 שלבים הושלמו" id="unit-progress">
+      <div class="progress-fill" id="unit-progress-fill"></div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ================= HERO: a tear-off pad ================= -->
+    <section id="top" class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="row align-items-center g-4 hero-inner">
+          <div class="col-lg-6">
+            <div class="hero-meta"><span>יחידת למידה</span><span>כ-10 דקות</span><span>מתאים לנייד</span></div>
+            <h1 id="hero-title">עושים החייאה<br>ל<span class="strike">סיכומים</span></h1>
+            <p class="hero-lead">סיכום של עשרים עמודים, ומבחן בעוד שבוע? ביחידה הזו לומדים להפוך אותו לכרטיסיות קצרות, שבאמת עוזרות לזכור.</p>
+            <p class="hero-greet" id="hero-greet" aria-live="polite"></p>
+            <div class="resume-banner" id="resume-banner" role="region" aria-labelledby="resume-text" hidden>
+              <p class="mb-0" id="resume-text"></p>
+              <div class="d-flex gap-2 flex-none">
+                <button type="button" class="btn btn-navy" id="resume-go">להמשיך</button>
+                <button type="button" class="btn btn-text resume-close" id="resume-close" aria-label="סגירת ההודעה">✕</button>
+              </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <a class="btn btn-light btn-lg" href="#why">מתחילים</a>
+              <a class="btn btn-ghost-light btn-lg" href="#studio">ישר לבניית כרטיסיות</a>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="pad-zone">
+              <div class="hero-team" id="hero-team" aria-hidden="true">
+                <img src="images/nurse-glasses.png" alt=""><img class="lead" src="images/nurse-pink.png" alt=""><img src="images/nurse-male.png" alt="">
+              </div>
+              <div class="pad" id="pad" aria-roledescription="פנקס כרטיסיות">
+                <div class="pad-binding" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <!-- sheets are rendered by hero.js -->
+              </div>
+              <div class="pad-hint">
+                <span id="pad-status" aria-live="polite">אפשר לגרור את הדף ימינה, כמו בפנקס אמיתי <span class="tear-arrow" aria-hidden="true">→</span></span>
+                <button type="button" class="btn btn-ghost-light btn-sm" id="pad-tear">לתלוש דף</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 1. WHY ================= -->
+    <div class="wave wave-hero" aria-hidden="true">
+      <svg viewBox="0 0 1440 140" preserveAspectRatio="none" focusable="false">
+        <path class="wave-back" d="M0,26 C240,112 480,-4 780,46 C1060,94 1250,6 1440,38 L1440,140 L0,140 Z"/>
+        <path class="wave-mid" d="M0,72 C280,18 560,124 880,78 C1120,42 1300,108 1440,70 L1440,140 L0,140 Z"/>
+        <path class="wave-front" d="M0,108 C330,72 620,140 940,110 C1180,86 1340,128 1440,104 L1440,141 L0,141 Z"/>
+      </svg>
+    </div>
+
+    <section id="why" class="stage stage-white" data-stage-section="why" aria-labelledby="why-title">
+      <div class="container">
+        <div class="stage-head">
+          <div>
+            <span class="eyebrow">שלב 1 מתוך 6</span>
+            <h2 id="why-title">רגע לפני: מה השיטה שלך ללמידה למבחן?</h2>
+          </div>
+          <div class="host host-shira">
+            <p class="host-say"><b class="host-name">שירה, סטודנטית שנה ג׳</b>לפני המבחן הראשון שלי קראתי את הסיכום שלוש פעמים. הרגשתי שאני יודעת הכל, עד שראיתי את השאלות.</p>
+            <span class="host-face"><img src="images/nurse-pink.png" alt="" aria-hidden="true"></span>
+          </div>
+        </div>
+        <p class="lead-text">אפשר לבחור את מה שהכי מתאים לך. אין תשובה לא נכונה.</p>
+        <div class="poll" id="poll" role="group" aria-label="השיטה שלי לפני מבחן"></div>
+
+        <div id="why-result" hidden>
+          <div class="guide pop mt-4" id="why-guide">
+            <img src="images/nurse-pink.png" alt="" aria-hidden="true">
+            <p class="guide-say mb-0" id="why-guide-say" aria-live="polite"></p>
+          </div>
+
+          <div class="compare reveal">
+            <div class="compare-col is-familiar">
+              <h3>כשקוראים שוב את הסיכום</h3>
+              <p class="thought">"אה, זה מוכר לי."</p>
+              <p class="mb-0 muted">הטקסט נראה מוכר, ולכן נדמה שהחומר ידוע. אבל במבחן אין טקסט מולנו, וצריך לשלוף את התשובה לבד.</p>
+            </div>
+            <div class="compare-col is-retrieval">
+              <h3>כששואלים את עצמנו שאלה</h3>
+              <p class="thought">"רגע... מה התשובה?"</p>
+              <p class="mb-0">המאמץ הקטן הזה הוא בדיוק מה שמחזק את הזיכרון. וככה גם מגלים מוקדם מה עוד לא יושב.</p>
+            </div>
+          </div>
+
+          <div class="row g-4 mt-1 align-items-start">
+            <div class="col-lg-7">
+              <ul class="utility-list reveal" id="utility-list" aria-label="דירוג טכניקות למידה לפי המחקר"></ul>
+            </div>
+            <div class="col-lg-5">
+              <div class="panel reveal">
+                <p class="mb-2"><strong>מה אומר המחקר?</strong></p>
+                <p class="mb-2">סקירה רחבה של עשר טכניקות למידה דירגה שתיים מהן כ"תועלת גבוהה": <strong>תרגול-בחינה</strong> (בחינה עצמית) ו<strong>חזרה מרווחת</strong> (לפזר את החזרות על כמה ימים).</p>
+                <p class="mb-0">כרטיסייה היא דרך נוחה לתרגל שליפה: יש בה שאלה, והתשובה נשלפת מהזיכרון. אם חוזרים על החפיסה כמה פעמים לאורך כמה ימים, היא משמשת גם לחזרה מרווחת. ואת התזמון אפשר לקבוע לבד.</p>
+              </div>
+              <p class="small-note mt-2 mb-0">מקור: Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., &amp; Willingham, D. T. (2013). Improving students' learning with effective learning techniques. <em>Psychological Science in the Public Interest, 14</em>(1), 4–58.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. PRINCIPLES: fix the card ================= -->
+    <div class="wave wave-principles is-flipped" aria-hidden="true">
+      <svg viewBox="0 0 1440 140" preserveAspectRatio="none" focusable="false">
+        <path class="wave-back" d="M0,26 C240,112 480,-4 780,46 C1060,94 1250,6 1440,38 L1440,140 L0,140 Z"/>
+        <path class="wave-mid" d="M0,72 C280,18 560,124 880,78 C1120,42 1300,108 1440,70 L1440,140 L0,140 Z"/>
+        <path class="wave-front" d="M0,108 C330,72 620,140 940,110 C1180,86 1340,128 1440,104 L1440,141 L0,141 Z"/>
+      </svg>
+    </div>
+
+    <section id="principles" class="stage stage-light" data-stage-section="principles" aria-labelledby="principles-title">
+      <div class="container">
+        <div class="stage-head">
+          <div>
+            <span class="eyebrow">שלב 2 מתוך 6</span>
+            <h2 id="principles-title">3 עקרונות לכרטיסייה טובה</h2>
+          </div>
+          <div class="host host-dana">
+            <p class="host-say"><b class="host-name">דנה, מתרגלת בקורס</b>כשאני בודקת כרטיסיות בקורס, אותן שלוש בעיות חוזרות שוב ושוב. נתקן אותן יחד.</p>
+            <span class="host-face"><img src="images/nurse-glasses.png" alt="" aria-hidden="true"></span>
+          </div>
+        </div>
+        <p class="lead-text">בכל עיקרון מחכה כרטיסייה עם בעיה. אחרי שבוחרים איך לתקן אותה, רואים אותה משתנה.</p>
+        <div class="principle-tabs" role="tablist" aria-label="העקרונות" id="principle-tabs"></div>
+        <div class="panel" role="tabpanel" id="principle-panel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ================= 3. DIAGNOSIS ================= -->
+    <section id="diagnosis" class="stage stage-white stage-rounded" data-stage-section="diagnosis" aria-labelledby="diagnosis-title">
+      <div class="container">
+        <div class="stage-head">
+          <div>
+            <span class="eyebrow">שלב 3 מתוך 6</span>
+            <h2 id="diagnosis-title">אבחון כרטיסיות</h2>
+          </div>
+          <div class="host host-omer">
+            <p class="host-say"><b class="host-name">עומר, אח במחלקה פנימית</b>ארבע כרטיסיות מהמחזור הקודם הגיעו אליי לבדיקה. קודם קוראים את קטע הלימוד, ואז מחליטים: מי בריאה, ומי צריכה טיפול?</p>
+            <span class="host-face"><img src="images/nurse-male.png" alt="" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="dx-shell">
+          <article class="passage paper" aria-labelledby="passage-title">
+            <h3 id="passage-title">קטע הלימוד: 5 הרגעים להיגיינת ידיים</h3>
+            <p>לפי ארגון הבריאות העולמי, יש חמישה רגעים שבהם צריך לבצע היגיינת ידיים במהלך טיפול:</p>
+            <ol>
+              <li>לפני מגע במטופל</li>
+              <li>לפני פעולה נקייה או אספטית</li>
+              <li>אחרי חשיפה אפשרית לנוזלי גוף</li>
+              <li>אחרי מגע במטופל</li>
+              <li>אחרי מגע בסביבה של המטופל</li>
+            </ol>
+            <p>שני הרגעים הראשונים נועדו בעיקר להגן על המטופל. שלושת האחרונים נועדו להגן על הצוות המטפל ועל סביבת הטיפול. כפפות לא מחליפות היגיינת ידיים.</p>
+            <p class="small-note mb-0">מקור: World Health Organization (2009). <a href="https://cdn.who.int/media/docs/default-source/integrated-health-services-(ihs)/infection-prevention-and-control/your-5-moments-for-hand-hygiene-poster.pdf" target="_blank" rel="noopener" lang="en"><em>Your 5 Moments for Hand Hygiene</em> (PDF, נפתח בחלון חדש)</a>.</p>
+          </article>
+          <div class="dx-chart" id="dx-chart" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. GUIDED DEMO ================= -->
+    <section id="demo" class="stage stage-dark stage-rounded" data-stage-section="demo" aria-labelledby="demo-title">
+      <div class="container">
+        <div class="stage-head">
+          <div>
+            <span class="eyebrow">שלב 4 מתוך 6</span>
+            <h2 id="demo-title">הדגמה: משפט מהסיכום הופך לכרטיסייה</h2>
+          </div>
+          <div class="host host-shira">
+            <p class="host-say"><b class="host-name">שירה, סטודנטית שנה ג׳</b>ככה אני עושה את זה היום: לוקחת משפט אחד מהסיכום, ושואלת עליו שאלה אחת.</p>
+            <span class="host-face"><img src="images/nurse-pink.png" alt="" aria-hidden="true"></span>
+          </div>
+        </div>
+        <ol class="demo-track" id="demo-track">
+          <li data-n="1">משפט מהסיכום</li>
+          <li data-n="2">בוחרים רעיון אחד</li>
+          <li data-n="3">הופכים לשאלה</li>
+          <li data-n="4">בודקים ומסיימים</li>
+        </ol>
+        <div class="demo-stage">
+          <div class="demo-summary paper" id="demo-summary">
+            <span class="faded">חמשת הרגעים להיגיינת ידיים מחולקים לשתי קבוצות. </span><mark>שני הרגעים הראשונים נועדו בעיקר להגן על המטופל</mark><span class="faded">, ושלושת האחרונים נועדו להגן על הצוות המטפל ועל סביבת הטיפול. חשוב לזכור שכפפות לא מחליפות היגיינת ידיים, וצריך לחטא גם אחרי שמסירים אותן.</span>
+          </div>
+          <div class="demo-card">
+            <div class="demo-card-inner" id="demo-card">
+              <div class="note tilt-a">
+                <span class="note-label">צד קדמי · שאלה</span>
+                <span class="note-text" id="demo-question"></span>
+              </div>
+              <div class="note is-revealed back">
+                <span class="note-label">צד אחורי · תשובה</span>
+                <span class="note-text">על המטופל.</span>
+                <span class="small-note mt-auto" style="color: var(--blue-200)">מקור: קטע הלימוד, פסקה 2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="demo-caption" id="demo-caption" aria-live="polite"></p>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-ghost-light" id="demo-prev">→ הקודם</button>
+          <button type="button" class="btn btn-light" id="demo-next">הבא ←</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. FLASHCARD STUDIO ================= -->
+    <div class="wave wave-studio" aria-hidden="true">
+      <svg viewBox="0 0 1440 140" preserveAspectRatio="none" focusable="false">
+        <path class="wave-back" d="M0,26 C240,112 480,-4 780,46 C1060,94 1250,6 1440,38 L1440,140 L0,140 Z"/>
+        <path class="wave-mid" d="M0,72 C280,18 560,124 880,78 C1120,42 1300,108 1440,70 L1440,140 L0,140 Z"/>
+        <path class="wave-front" d="M0,108 C330,72 620,140 940,110 C1180,86 1340,128 1440,104 L1440,141 L0,141 Z"/>
+      </svg>
+    </div>
+
+    <section id="studio" class="stage stage-light" data-stage-section="studio" aria-labelledby="studio-title">
+      <div class="container">
+        <div class="stage-head">
+          <div>
+            <span class="eyebrow">שלב 5 מתוך 6</span>
+            <h2 id="studio-title">הסטודיו שלך: בונים כרטיסיות</h2>
+          </div>
+          <div class="host host-dana">
+            <p class="host-say"><b class="host-name">דנה, מתרגלת בקורס</b>עכשיו תורך. כותבים שאלה ותשובה, והכרטיסייה נבנית ממש כאן. אם משהו נראה עמוס או כללי, אציע איך לשפר.</p>
+            <span class="host-face"><img src="images/nurse-glasses.png" alt="" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="studio">
+          <form class="panel studio-form paper" id="studio-form" novalidate>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between align-items-end">
+                <label for="card-question" class="form-label">שאלה (הצד הקדמי)</label>
+                <span class="counter" id="q-counter" aria-hidden="true">0/120</span>
+              </div>
+              <textarea id="card-question" class="form-control" rows="2" aria-describedby="q-hint" placeholder="למשל: מהו הרגע הרביעי להיגיינת ידיים?"></textarea>
+              <div class="hint" id="q-hint" aria-live="polite"></div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between align-items-end">
+                <label for="card-answer" class="form-label">תשובה (הצד האחורי)</label>
+                <span class="counter" id="a-counter" aria-hidden="true">0/160</span>
+              </div>
+              <textarea id="card-answer" class="form-control" rows="2" aria-describedby="a-hint" placeholder="תשובה קצרה, במילים שלך"></textarea>
+              <div class="hint" id="a-hint" aria-live="polite"></div>
+            </div>
+            <div class="mb-3">
+              <label for="card-source" class="form-label">איפה נבדקה התשובה? <span class="optional">(לא חובה)</span></label>
+              <input id="card-source" type="text" class="form-control" placeholder="למשל: קטע הלימוד, פסקה 2" aria-describedby="s-hint">
+              <div class="hint" id="s-hint" aria-live="polite"></div>
+            </div>
+            <div class="verify mb-3">
+              <input type="checkbox" id="card-verified" aria-describedby="v-hint" required>
+              <label for="card-verified">בדקתי את התשובה מול החומר: הסיכום, המצגת או הספר</label>
+            </div>
+            <div class="hint" id="v-hint" aria-live="polite"></div>
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+              <button type="submit" class="btn btn-navy" id="studio-submit">הוספה לחפיסה</button>
+              <button type="button" class="btn btn-text" id="studio-cancel" hidden>ביטול עריכה</button>
+            </div>
+            <p class="hint" id="studio-status" aria-live="polite"></p>
+          </form>
+
+          <div class="preview-wrap">
+            <p class="eyebrow mb-2">תצוגה מקדימה · לחיצה על הכרטיסייה הופכת אותה</p>
+            <button type="button" class="preview w-100 border-0 bg-transparent p-0 text-start" id="preview" aria-pressed="false" aria-label="תצוגה מקדימה של הכרטיסייה. לחיצה הופכת אותה">
+              <span class="preview-inner" id="preview-inner">
+                <span class="note tilt-b">
+                  <span class="note-label">שאלה</span>
+                  <span class="note-text" id="preview-q"><span class="placeholder">השאלה תופיע כאן</span></span>
+                </span>
+                <span class="note is-revealed back">
+                  <span class="note-label">תשובה</span>
+                  <span class="note-text" id="preview-a"><span class="placeholder">והתשובה כאן</span></span>
+                  <span class="small-note mt-auto" style="color: var(--blue-200)" id="preview-s"></span>
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="deck-head">
+          <h3 id="deck-title">החפיסה שלי (<span id="deck-count">0</span>)</h3>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-navy" id="practice-open">תרגול החפיסה</button>
+            <button type="button" class="btn btn-line" id="export-pdf">שמירה כ-PDF / הדפסה</button>
+          </div>
+        </div>
+        <p class="empty" id="deck-empty">החפיסה עדיין ריקה. הכרטיסייה הראשונה שתתווסף תופיע כאן.</p>
+        <ul class="deck" id="deck" aria-labelledby="deck-title"></ul>
+        <p class="hint" id="deck-status" aria-live="polite"></p>
+        <div class="storage-note" id="storage-note">
+          <span aria-hidden="true">💾</span>
+          <span id="storage-text">הכרטיסיות נשמרות בדפדפן הזה בלבד. במחשב אחר, בגלישה בסתר או אחרי ניקוי נתוני הגלישה הן לא יופיעו. כדי לשמור עותק, אפשר להשתמש בכפתור "שמירה כ-PDF".</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. QUIZ ================= -->
+    <section id="quiz" class="stage stage-white stage-rounded" data-stage-section="quiz" aria-labelledby="quiz-title">
+      <div class="container">
+        <div class="stage-head">
+          <div>
+            <span class="eyebrow">שלב 6 מתוך 6</span>
+            <h2 id="quiz-title">בוחן קצר: 4 שאלות</h2>
+          </div>
+          <div class="host host-omer">
+            <p class="host-say"><b class="host-name">עומר, אח במחלקה פנימית</b>בדיקה אחרונה לפני שחרור: 4 שאלות קצרות. אחרי כל בדיקה מופיע הסבר, ואפשר לנסות שוב.</p>
+            <span class="host-face"><img src="images/nurse-male.png" alt="" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="quiz-shell">
+          <p class="quiz-scoring" id="quiz-scoring"></p>
+          <p class="lms-note" id="lms-note" hidden></p>
+          <div class="quiz-progress" id="quiz-progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <form id="quiz-form" novalidate>
+            <fieldset class="q-card" id="q1" data-question-id="q1_focused_question">
+              <legend><span class="q-meta">שאלה 1 מתוך 4 · יש לבחור תשובה אחת</span>
+                איזו מהשאלות האלה היא שאלה ממוקדת? כלומר: בודקת רעיון אחד, ויש לה תשובה אחת ברורה.</legend>
+              <div class="q-options" id="q1-options"></div>
+              <div class="feedback" aria-live="polite"></div>
+              <div class="q-actions">
+                <span></span>
+                <div class="d-flex gap-2"><button type="button" class="btn btn-navy" data-check="1">בדיקה</button><button type="button" class="btn btn-line" data-next="1" hidden>לשאלה הבאה</button></div>
+              </div>
+            </fieldset>
+
+            <fieldset class="q-card" id="q2" data-question-id="q2_improve_actions" hidden>
+              <legend><span class="q-meta">שאלה 2 מתוך 4 · אפשר לבחור יותר מתשובה אחת</span>
+                הכרטיסייה הזו עמוסה מדי. מה יעזור לשפר אותה?</legend>
+              <div class="note q-note tilt-c"><span class="note-label">הכרטיסייה</span><span class="note-text">מהם 5 הרגעים להיגיינת ידיים, ולמה כל אחד מהם חשוב?</span></div>
+              <div class="q-options" id="q2-options"></div>
+              <div class="feedback" aria-live="polite"></div>
+              <div class="q-actions">
+                <button type="button" class="btn btn-text" data-prev="2">→ חזרה</button>
+                <div class="d-flex gap-2"><button type="button" class="btn btn-navy" data-check="2">בדיקה</button><button type="button" class="btn btn-line" data-next="2" hidden>לשאלה הבאה</button></div>
+              </div>
+            </fieldset>
+
+            <fieldset class="q-card" id="q3" data-question-id="q3_idea_count" hidden>
+              <legend><span class="q-meta">שאלה 3 מתוך 4 · יש לכתוב מספר</span>
+                בכרטיסייה הבאה נדחסו כמה רעיונות יחד. כמה רעיונות נפרדים יש בה?</legend>
+              <div class="note q-note tilt-a"><span class="note-label">הכרטיסייה</span><span class="note-text">מהו הרגע הראשון להיגיינת ידיים, על מי מגינים שני הרגעים הראשונים, והאם כפפות מחליפות היגיינת ידיים?</span></div>
+              <label for="q3-input" class="form-label fw-bold">מספר הרעיונות</label>
+              <input id="q3-input" type="number" class="form-control" style="max-width: 9rem" min="1" max="10" step="1" inputmode="numeric" aria-describedby="q3-feedback">
+              <div class="feedback" id="q3-feedback" aria-live="polite"></div>
+              <div class="q-actions">
+                <button type="button" class="btn btn-text" data-prev="3">→ חזרה</button>
+                <div class="d-flex gap-2"><button type="button" class="btn btn-navy" data-check="3">בדיקה</button><button type="button" class="btn btn-line" data-next="3" hidden>לשאלה הבאה</button></div>
+              </div>
+            </fieldset>
+
+            <fieldset class="q-card" id="q4" data-question-id="q4_ready_card" hidden>
+              <legend><span class="q-meta">שאלה 4 מתוך 4 · יש לבחור תשובה אחת</span>
+                מישהו מהמחזור הקודם ניסה לתקן את הכרטיסייה הזו בכמה דרכים. איזו גרסה מוכנה לתרגול?</legend>
+              <div class="note q-note tilt-b"><span class="note-label">הכרטיסייה המקורית</span><span class="note-text">ש: מה חשוב לדעת על כפפות והיגיינת ידיים?<br>ת: כשלובשים כפפות, אפשר לוותר על היגיינת ידיים.</span></div>
+              <div class="q-options" id="q4-options"></div>
+              <div class="feedback" aria-live="polite"></div>
+              <div class="q-actions">
+                <button type="button" class="btn btn-text" data-prev="4">→ חזרה</button>
+                <div class="d-flex gap-2"><button type="button" class="btn btn-navy" data-check="4">בדיקה</button><button type="submit" class="btn btn-line" id="quiz-finish" hidden>לסיכום</button></div>
+              </div>
+            </fieldset>
+          </form>
+
+          <section class="q-card summary" id="quiz-summary" hidden tabindex="-1" aria-labelledby="summary-title"></section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-3">
+      <div>
+        <p class="fw-bold fs-5 mb-1">עושים החייאה לסיכומים</p>
+        <p class="small-note mb-0">יחידת למידה עבור בית הספר לאחים ולאחיות וולפסון</p>
+      </div>
+      <div class="text-md-end">
+        <p class="mb-1">פותח על ידי: כליל בן יהודה, אושר מיכאלי ואלינה חזנוב · קורס תכנות 3, HIT · 2026</p>
+        <p class="small-note mb-0">איורי הדמויות: נוצרו על ידי הצוות ב-ChatGPT (יצירת תמונות ב-AI) · אייקונים: Lucide (ISC) · Bootstrap 5.3 (MIT) · pipwerks SCORM API Wrapper (MIT)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Practice mode -->
+  <dialog class="practice" id="practice" aria-labelledby="practice-title">
+    <div class="practice-head">
+      <h2 class="h5 mb-0" id="practice-title">תרגול החפיסה</h2>
+      <button type="button" class="btn btn-text" id="practice-close" aria-label="סגירת התרגול">✕ סגירה</button>
+    </div>
+    <div class="practice-body" id="practice-body"></div>
+  </dialog>
+
+  <!-- Team illustration reused by the quiz summary -->
+  <!-- The stage host follows the learner and reacts to their answers -->
+  <aside class="companion" id="companion" aria-label="דמות מלווה" hidden>
+    <p class="companion-say" id="companion-say" hidden><b id="companion-name"></b><span id="companion-text"></span></p>
+    <button type="button" class="companion-face" id="companion-face" aria-expanded="false" aria-controls="companion-say">
+      <img id="companion-img" src="images/nurse-pink.png" alt="">
+    </button>
+  </aside>
+
+  <template id="team-template">
+    <img src="images/nurse-glasses.png" alt=""><img src="images/nurse-male.png" alt=""><img src="images/nurse-pink.png" alt="">
+  </template>
+
+  <!-- Print-only area, filled by studio.js -->
+  <div class="print-area" id="print-area" aria-hidden="true"></div>
+
+  <!-- pipwerks SCORM API Wrapper (MIT), used unchanged -->
+  <script src="lib/pipwerks/SCORM_API_wrapper.js"></script>
+  <script src="js/content-data.js?v=16"></script>
+  <script src="js/scorm.js?v=16"></script>
+  <script src="js/state.js?v=16"></script>
+  <script src="js/progress.js?v=16"></script>
+  <script src="js/companion.js?v=16"></script>
+  <script src="js/hero.js?v=16"></script>
+  <script src="js/activities.js?v=16"></script>
+  <script src="js/studio.js?v=16"></script>
+  <script src="js/quiz.js?v=16"></script>
+  <script src="js/main.js?v=16"></script>
+</body>
+</html>

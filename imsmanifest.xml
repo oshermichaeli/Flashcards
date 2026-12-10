@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SCORM 1.2 manifest: one SCO (index.html) that reports interactions, score and status -->
+<manifest identifier="com.hit.programming3.group6.revive-summaries" version="1.0"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+  <organizations default="org-revive">
+    <organization identifier="org-revive">
+      <title>עושים החייאה לסיכומים</title>
+      <item identifier="item-unit" identifierref="res-unit" isvisible="true">
+        <title>עושים החייאה לסיכומים: בונים כרטיסיות חזרה</title>
+        <adlcp:masteryscore>70</adlcp:masteryscore>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="res-unit" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="README.md"/>
+      <file href="SCORM_SPEC.md"/>
+      <file href="css/style.css"/>
+      <file href="images/favicon.svg"/>
+      <file href="images/nurse-glasses.png"/>
+      <file href="images/nurse-male.png"/>
+      <file href="images/nurse-pink.png"/>
+      <file href="index.html"/>
+      <file href="js/activities.js"/>
+      <file href="js/companion.js"/>
+      <file href="js/content-data.js"/>
+      <file href="js/hero.js"/>
+      <file href="js/main.js"/>
+      <file href="js/progress.js"/>
+      <file href="js/quiz.js"/>
+      <file href="js/scorm.js"/>
+      <file href="js/state.js"/>
+      <file href="js/studio.js"/>
+      <file href="lib/bootstrap/LICENSE"/>
+      <file href="lib/bootstrap/bootstrap.rtl.min.css"/>
+      <file href="lib/pipwerks/SCORM_API_wrapper.js"/>
+    </resource>
+  </resources>
+</manifest>
